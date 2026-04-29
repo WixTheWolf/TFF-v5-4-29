@@ -1,0 +1,52 @@
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { siteImages } from "@/data/site-images";
+import { Button } from "@/components/ui/Button";
+import { AppImage } from "@/components/ui/AppImage";
+
+export default function AboutPage() {
+  return (
+    <>
+      <Header />
+      <main>
+        <section className="section" style={{ paddingTop: 48 }}>
+          <div className="container sample-panel">
+            <div className="sample-grid">
+              <div className="sample-left">
+                <div className="eyebrow">About</div>
+                <h1 className="section-title">Flavor expertise, without the friction.</h1>
+                <p className="section-subtext" style={{ marginTop: 14 }}>
+                  The Flavor Factory is a Southern California custom manufacturer of premium liquid and powder flavors. We are family-owned and built for responsive, high-quality execution.
+                </p>
+                <p className="section-subtext" style={{ marginTop: 12 }}>
+                  Customers trust us to match, refine, and create flavor systems that perform in real products.
+                </p>
+
+                <div className="showcase-pills" style={{ marginTop: 16 }}>
+                  {[
+                    "40+ years of combined industry experience",
+                    "Thousands of available flavor profiles",
+                    "Customization for target taste and process",
+                    "Fast, responsive development support",
+                  ].map((item) => (
+                    <span key={item} className="soft-pill">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+                <Button href="/request-samples" className="mt-24">
+                  Request Samples
+                </Button>
+              </div>
+              <div className="sample-right">
+                <AppImage src={siteImages.aboutHero} alt="Premium ingredient and formulation setup" style={{ objectPosition: "center 35%" }} />
+                <div className="sample-overlay" />
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </>
+  );
+}
